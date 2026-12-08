@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f9f8f6" />
+<title data-i18n="meta.title">Editorial Portfolio — 李易洲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f9f8f6; --bg-elevated:#f3f1ed; --text:#1c1c1c; --muted:#6b7280;
+    --border:rgba(28,28,28,0.1); --border-strong:rgba(28,28,28,0.28);
+    --accent:#816d70; --accent-soft:rgba(129,109,112,0.12);
+    --ink:#1c1c1c; --paper:#f9f8f6; --radius:0; --page-max:1200px;
+    --section-gap:96px; --ease:cubic-bezier(0.16,1,0.3,1);
+  }
+  html[data-theme="dark"]{
+    --bg:#141414; --bg-elevated:#1b1b1b; --text:#f9f8f6; --muted:rgba(249,248,246,0.62);
+    --border:rgba(249,248,246,0.12); --border-strong:rgba(249,248,246,0.32);
+    --accent:#b39a9d; --accent-soft:rgba(179,154,157,0.14); --ink:#f9f8f6; --paper:#141414;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.7;
+    transition:background 500ms var(--ease),color 500ms var(--ease);overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ::selection{background:var(--accent);color:var(--paper);}
+  .serif{font-family:"DM Serif Display",Georgia,"Times New Roman","Songti SC",serif;font-weight:400;}
+  .container{width:min(100% - 48px,var(--page-max));margin:0 auto;}
+  .section{padding:var(--section-gap) 0;border-top:1px solid var(--border);}
+  .section:first-of-type{border-top:0;}
+  .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.8fr);gap:48px;align-items:end;margin-bottom:56px;}
+  .section-title{margin:18px 0 0;font-size:clamp(36px,5vw,60px);line-height:1.08;letter-spacing:-0.02em;}
+  .section-copy{max-width:42em;margin:0;color:var(--muted);font-size:15px;}
+  .label{display:inline-flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);line-height:1.4;}
+  .label::before{content:"";width:24px;height:1px;background:currentColor;flex:none;}
+
+  .cursor-dot,.cursor-ring{position:fixed;top:0;left:0;z-index:999;pointer-events:none;}
+  .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--ink);border-radius:50%;transition:opacity 200ms var(--ease),transform 120ms linear;}
+  .cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid var(--border-strong);border-radius:50%;
+    transition:width 350ms var(--ease),height 350ms var(--ease),margin 350ms var(--ease),background 350ms var(--ease),border-color 350ms var(--ease),opacity 200ms var(--ease);}
+  .cursor-ring.is-active{width:64px;height:64px;margin:-32px 0 0 -32px;background:var(--accent-soft);border-color:var(--accent);}
+  .cursor-label{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);opacity:0;transition:opacity 200ms var(--ease);}
+  .cursor-ring.is-active .cursor-label{opacity:1;}
+  .ink-trail{position:fixed;top:0;left:0;z-index:998;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--accent);pointer-events:none;animation:inkFade 700ms var(--ease) forwards;}
+  @keyframes inkFade{from{opacity:0.45;transform:scale(1);}to{opacity:0;transform:scale(0.2);}}
+  @media (hover:none),(pointer:coarse){.cursor-dot,.cursor-ring{display:none;}}
+
+  .progress-bar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:160;transition:width 120ms linear;}
+  .site-header{position:sticky;top:0;z-index:150;background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);}
+  .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .brand{display:inline-flex;align-items:center;gap:12px;font-family:"DM Serif Display",Georgia,serif;font-size:22px;letter-spacing:-0.02em;white-space:nowrap;}
+  .brand-mark{width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--text);font-size:10px;letter-spacing:0.08em;}
+  .main-nav{display:flex;align-items:center;gap:28px;margin-left:auto;}
+  .nav-link{position:relative;font-size:12px;font-weight:500;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);transition:color 300ms var(--ease);}
+  .nav-link::after{content:"";position:absolute;right:0;bottom:-6px;left:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 500ms var(--ease);}
+  .nav-link:hover,.nav-link:focus-visible{color:var(--text);}
+  .nav-link:hover::after,.nav-link:focus-visible::after{transform:scaleX(1);transform-origin:left;}
+  .header-actions{display:flex;align-items:center;gap:8px;}
+  .control-button{min-width:42px;height:42px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;transition:background 300ms var(--ease),color 300ms var(--ease),border-color 300ms var(--ease);}
+  .control-button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+  .control-button svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none;}
+  .menu-toggle{display:none;width:42px;padding:0;}
+
+  .hero{position:relative;padding:88px 0 96px;overflow:hidden;}
+  .bead-curtain{position:absolute;top:0;left:0;width:100%;height:100%;z-index:130;pointer-events:none;display:block;}
+  .hero>.container{position:relative;z-index:1;}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:64px;align-items:end;}
+  .hero-title{max-width:10ch;margin:24px 0 28px;font-size:clamp(64px,9vw,124px);line-height:0.92;letter-spacing:-0.045em;}
+  .hero-title em{font-style:italic;color:var(--accent);}
+  .hero-copy{max-width:34em;margin:0 0 36px;color:var(--muted);}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;}
+  .button-primary{padding:16px 32px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;transition:background 300ms var(--ease),color 300ms var(--ease);}
+  .button-primary:hover{background:transparent;color:var(--text);}
+  .text-link{position:relative;display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;}
+  .text-link::after{content:"";position:absolute;right:0;bottom:-6px;left:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform 500ms var(--ease);}
+  .text-link:hover::after{transform:scaleX(1);transform-origin:left;}
+  .hero-visual{position:relative;min-height:520px;border:1px solid var(--border);background:var(--bg-elevated);overflow:hidden;}
+  .hero-visual::before{content:"";position:absolute;inset:24px;border:1px solid var(--border);pointer-events:none;}
+  .hero-visual-inner{position:absolute;inset:0;display:grid;place-items:center;padding:56px;}
+  .hero-number{font-size:clamp(120px,20vw,240px);line-height:0.8;letter-spacing:-0.08em;color:var(--text);opacity:0.92;user-select:none;}
+  .hero-caption{position:absolute;right:32px;bottom:28px;left:32px;display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;}
+  .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:72px;padding-top:24px;border-top:1px solid var(--border);}
+  .meta-value{font-size:28px;line-height:1.1;}
+  .meta-label{color:var(--muted);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;}
+
+  .about-grid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:64px;}
+  .portrait-frame{position:relative;aspect-ratio:4/5;border:1px solid var(--border);background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 18%,transparent),transparent 58%),var(--bg-elevated);overflow:hidden;}
+  .portrait-frame::after{content:"EP";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(72px,10vw,120px);letter-spacing:-0.06em;color:var(--text);opacity:0.8;}
+  .about-content{display:grid;gap:28px;}
+  .about-content p{max-width:44em;margin:0;color:var(--muted);}
+  .pull-quote{margin:12px 0;padding:32px 24px;border-left:2px solid var(--ink);font-size:clamp(24px,3vw,34px);font-style:italic;line-height:1.3;color:var(--text);}
+  .pull-quote span{color:var(--accent);}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:8px;background:var(--border);border:1px solid var(--border);}
+  .fact{background:var(--bg);padding:24px;}
+  .fact-label{color:var(--muted);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:6px;}
+  .fact-value{font-size:18px;}
+
+  .work-grid{display:grid;gap:1px;background:var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .work-item{display:grid;grid-template-columns:120px minmax(0,1fr) 220px 120px;gap:32px;align-items:center;background:var(--bg);padding:40px 24px;transition:background 400ms var(--ease),padding 400ms var(--ease);}
+  .work-item:hover{background:var(--bg-elevated);padding-left:40px;}
+  .work-index{color:var(--muted);font-size:13px;letter-spacing:0.1em;}
+  .work-title{font-size:clamp(22px,3vw,34px);}
+  .work-tags{color:var(--muted);font-size:13px;letter-spacing:0.04em;}
+  .work-arrow{justify-self:end;color:var(--accent);font-size:22px;transition:transform 400ms var(--ease);}
+  .work-item:hover .work-arrow{transform:translate(6px,-6px);}
+
+  .cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}
+  .cap-card{border:1px solid var(--border);padding:32px;background:var(--bg);transition:transform 400ms var(--ease),border-color 400ms var(--ease);}
+  .cap-card:hover{transform:translateY(-6px);border-color:var(--border-strong);}
+  .cap-num{color:var(--accent);font-size:14px;letter-spacing:0.1em;}
+  .cap-title{margin:16px 0 10px;font-size:22px;}
+  .cap-desc{margin:0;color:var(--muted);font-size:14px;}
+  .cap-list{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .cap-list li{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text);border:1px solid var(--border);padding:5px 10px;}
+
+  .timeline{display:grid;gap:1px;background:var(--border);border:1px solid var(--border);}
+  .tl-item{display:grid;grid-template-columns:180px minmax(0,1fr) 220px;gap:32px;background:var(--bg);padding:36px 32px;align-items:baseline;}
+  .tl-year{color:var(--accent);font-size:14px;letter-spacing:0.08em;}
+  .tl-role{font-size:22px;margin:0 0 8px;}
+  .tl-desc{margin:0;color:var(--muted);font-size:14px;}
+  .tl-place{text-align:right;color:var(--muted);font-size:13px;letter-spacing:0.06em;}
+
+  .cta{padding:120px 0;text-align:center;border-top:1px solid var(--border);}
+  .cta-title{font-size:clamp(40px,7vw,88px);line-height:1;letter-spacing:-0.03em;margin:24px 0 32px;}
+  .cta-title em{font-style:italic;color:var(--accent);}
+  .cta-mail{font-size:18px;letter-spacing:0.02em;}
+
+  .site-footer{border-top:1px solid var(--border);padding:48px 0;}
+  .footer-inner{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;}
+  .socials{display:flex;gap:20px;}
+  .socials a{position:relative;}
+  .socials a:hover{color:var(--text);}
+
+  /* ===== 滕王阁 · 文字帘 页面 ===== */
+  #poem{position:relative;min-height:92vh;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+  #poem .pavilion-wrap{position:relative;z-index:1;width:min(76%,560px);margin:auto;}
+  .pavilion{display:block;width:100%;height:auto;overflow:visible;}
+  .pavilion line,.pavilion path,.pavilion circle{fill:none;stroke:var(--text);stroke-width:1.15;opacity:.8;stroke-linecap:round;stroke-linejoin:round;}
+  .pavilion .finial{stroke:var(--text);opacity:.88;}
+  .pavilion .sub{stroke-width:0.8;opacity:.66;}
+  .pavilion .fine{stroke-width:0.5;opacity:.5;}
+  .poem-curtain{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;display:block;}
+  .poem-corner{position:absolute;top:30px;left:30px;z-index:3;font-family:"DM Serif Display",Georgia,"Songti SC",serif;
+    font-size:clamp(22px,3.2vw,38px);line-height:1.28;letter-spacing:.02em;color:var(--text);}
+  .poem-corner .dot{color:var(--accent);}
+  .poem-src{position:absolute;right:30px;bottom:28px;z-index:3;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);}
+  @media (max-width:720px){.poem-corner{top:20px;left:20px;}.poem-src{right:20px;bottom:20px;}#poem .pavilion-wrap{width:min(92%,400px);}}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--ease),transform 700ms var(--ease);}
+  .reveal.is-visible{opacity:1;transform:none;}
+
+  @media (max-width:900px){
+    .section-head,.hero-grid,.about-grid{grid-template-columns:1fr;}
+    .section{padding:72px 0;}
+    .cap-grid{grid-template-columns:1fr;}
+    .work-item{grid-template-columns:80px minmax(0,1fr);gap:16px;}
+    .work-tags,.work-index{display:none;}
+    .tl-item{grid-template-columns:1fr;}
+    .tl-place{text-align:left;}
+    .hero-meta{grid-template-columns:1fr 1fr;}
+    .main-nav{position:fixed;inset:76px 0 auto 0;flex-direction:column;align-items:flex-start;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 24px;transform:translateY(-120%);transition:transform 400ms var(--ease);}
+    .main-nav.is-open{transform:none;}
+    .main-nav .nav-link{padding:14px 0;font-size:14px;}
+    .menu-toggle{display:inline-flex;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:0.001ms!important;transition-duration:0.001ms!important;scroll-behavior:auto;}
+    .cursor-dot,.cursor-ring,.ink-trail{display:none!important;}
+  }
+</style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+
+  <a class="skip-link" href="#home" data-i18n="nav.skip">跳到主要内容</a>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand"><span class="brand-mark serif">EP</span><span>Li Yizhou</span></a>
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" class="nav-link" data-cursor="hover" data-i18n="nav.home">首页</a>
+        <a href="#about" class="nav-link" data-cursor="hover" data-i18n="nav.about">关于</a>
+        <a href="#work" class="nav-link" data-cursor="hover" data-i18n="nav.work">作品</a>
+        <a href="#capabilities" class="nav-link" data-cursor="hover" data-i18n="nav.cap">能力</a>
+        <a href="#experience" class="nav-link" data-cursor="hover" data-i18n="nav.exp">履历</a>
+        <a href="#contact" class="nav-link" data-cursor="hover" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="header-actions">
+        <button class="control-button" id="langToggle" aria-label="Switch language">
+          <span id="langLabel">EN</span>
+        </button>
+        <button class="control-button" id="themeToggle" aria-label="Toggle theme">
+          <svg viewBox="0 0 24 24" id="themeIcon"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>
+        </button>
+        <button class="control-button menu-toggle" id="menuToggle" aria-label="Open menu"><span>&#9776;</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas class="bead-curtain" id="beadCurtain" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-text">
+            <span class="label"><span data-i18n="hero.kicker">内容创作者 / 生活实验家</span></span>
+            <h1 class="hero-title serif"><span data-i18n="hero.title.a">把日子</span><br><em data-i18n="hero.title.b">玩成</em><br><span data-i18n="hero.title.c">作品</span></h1>
+            <p class="hero-copy" data-i18n="hero.copy">我是李易洲，来自中国郑州。专注娱乐与生活：拍短片、做小游戏，也把吃饭、睡觉、写作业这类小事，认真做成拿得出手的作品。</p>
+            <div class="hero-actions">
+              <a href="#work" class="button-primary" data-cursor="view" data-i18n="hero.cta">查看案例</a>
+              <a href="#contact" class="text-link" data-cursor="hover"><span data-i18n="hero.link">交个朋友</span> &rarr;</a>
+            </div>
+          </div>
+          <div class="hero-visual" data-cursor="view">
+            <div class="hero-visual-inner"><div class="hero-number serif">2026</div></div>
+            <div class="hero-caption"><span data-i18n="hero.cap.l">Vol.01</span><span data-i18n="hero.cap.r">精选案例</span></div>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <div class="meta-item"><div class="meta-value serif">05</div><div class="meta-label" data-i18n="meta.years">近期案例</div></div>
+          <div class="meta-item"><div class="meta-value serif">02</div><div class="meta-label" data-i18n="meta.projects">擅长领域</div></div>
+          <div class="meta-item"><div class="meta-value serif">3</div><div class="meta-label" data-i18n="meta.awards">年持续实践</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-aside reveal">
+            <span class="label" data-i18n="about.kicker">关于我</span>
+            <div class="portrait-frame"></div>
+          </div>
+          <div class="about-content reveal">
+            <h2 class="section-title serif" data-i18n="about.title">认真玩，规律地生活</h2>
+            <p data-i18n="about.p1">我叫李易洲，现居中国郑州。白天拍视频、做小游戏，晚上按时吃饭、按时睡觉，作业从不拖欠——把娱乐做成内容，把生活过成秩序。</p>
+            <blockquote class="pull-quote serif">"<span data-i18n="about.quote">把日常过得讲究，本身就是一种作品</span>。"</blockquote>
+            <p data-i18n="about.p2">我不追求宏大叙事。一条剪得干净的视频、一个玩得开心的小游戏、一份准时提交的作业，都是值得展示的成果：真实、稳定、可复制。</p>
+            <div class="facts">
+              <div class="fact"><div class="fact-label" data-i18n="about.f1l">所在城市</div><div class="fact-value" data-i18n="about.f1v">中国郑州</div></div>
+              <div class="fact"><div class="fact-label" data-i18n="about.f2l">擅长领域</div><div class="fact-value" data-i18n="about.f2v">娱乐 · 生活</div></div>
+              <div class="fact"><div class="fact-label" data-i18n="about.f3l">内容方向</div><div class="fact-value" data-i18n="about.f3v">视频 / 游戏 / 日常</div></div>
+              <div class="fact"><div class="fact-label" data-i18n="about.f4l">当前状态</div><div class="fact-value" data-i18n="about.f4v">持续更新中</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="poem">
+      <div class="poem-corner" data-i18n="poem.label">理想生活<span class="dot">、</span>诗情画意</div>
+      <div class="pavilion-wrap">
+        <svg class="pavilion" viewBox="0 0 640 580" role="img" aria-label="滕王阁线描">
+          <!-- 塔刹宝顶 -->
+          <circle class="finial" cx="320" cy="40" r="5"/>
+          <line class="finial" x1="320" y1="45" x2="320" y2="62"/>
+          <!-- 正脊 + 两端仿宋鸱吻（上卷钩状） -->
+          <path d="M274 62 H366"/>
+          <path class="sub" d="M274 62 c-9 -1 -15 -8 -13 -18 c6 5 10 11 13 18"/>
+          <path class="sub" d="M366 62 c9 -1 15 -8 13 -18 c-6 5 -10 11 -13 18"/>
+          <!-- 四条垂脊 / 戗脊 -->
+          <path class="sub" d="M278 65 L214 102"/>
+          <path class="sub" d="M362 65 L426 102"/>
+          <path class="fine" d="M288 63 L254 100"/>
+          <path class="fine" d="M352 63 L386 100"/>
+          <!-- 歇山山花、博脊、悬鱼 -->
+          <path class="sub" d="M274 62 L264 92 M366 62 L376 92 M264 92 H376"/>
+          <path class="fine" d="M320 92 V70 M313 79 l7 -9 l7 9"/>
+          <!-- 上层檐（出檐深远，宋式生出，檐角上翘） -->
+          <path d="M188 112 Q320 134 452 112"/>
+          <path class="sub" d="M200 103 Q320 122 440 103"/>
+          <path class="sub" d="M188 112 c-14 -3 -24 -11 -32 -23 c11 11 22 17 34 18"/>
+          <path class="sub" d="M452 112 c14 -3 24 -11 32 -23 c-11 11 -22 17 -34 18"/>
+          <!-- 上层斗拱：柱头铺作 + 补间铺作，按间排布 -->
+          <g class="fine">
+            <path d="M212 128 v13 M248 130 v13 M284 132 v13 M320 133 v13 M356 132 v13 M392 130 v13 M428 128 v13"/>
+            <path d="M205 136 h14 M241 138 h14 M277 140 h14 M313 141 h14 M349 140 h14 M385 138 h14 M421 136 h14"/>
+            <path d="M206 146 H434"/>
+          </g>
+          <!-- 顶层阁身：柱列（柱头卷杀） -->
+          <path d="M262 146 V190 M292 146 V190 M348 146 V190 M378 146 V190"/>
+          <path class="fine" d="M258 146 h8 M288 146 h8 M344 146 h8 M374 146 h8"/>
+          <!-- 顶层平坐栏杆：寻杖・望柱・盆唇・地栿 -->
+          <g class="sub">
+            <path d="M254 176 H386 M254 183 H386 M250 190 H390"/>
+            <path d="M262 176 v14 M278 176 v14 M294 176 v14 M310 176 v14 M326 176 v14 M342 176 v14 M358 176 v14 M374 176 v14" class="fine"/>
+          </g>
+          <!-- 腰檐（中层檐） -->
+          <path d="M170 216 Q320 242 470 216"/>
+          <path class="sub" d="M182 207 Q320 230 458 207"/>
+          <path class="sub" d="M170 216 c-14 -3 -25 -12 -34 -25 c12 12 24 19 36 20"/>
+          <path class="sub" d="M470 216 c14 -3 25 -12 34 -25 c-12 12 -24 19 -36 20"/>
+          <!-- 腰檐下斗拱 -->
+          <g class="fine">
+            <path d="M194 236 v12 M232 238 v12 M270 240 v12 M308 241 v12 M346 240 v12 M384 238 v12 M422 236 v12"/>
+            <path d="M188 244 h12 M226 246 h12 M264 248 h12 M302 249 h12 M340 248 h12 M378 246 h12 M416 244 h12"/>
+            <path d="M190 254 H450"/>
+          </g>
+          <!-- 中层阁身：柱列 + 明间格子窗 -->
+          <path d="M244 254 V300 M286 254 V300 M354 254 V300 M396 254 V300"/>
+          <path class="fine" d="M240 254 h8 M282 254 h8 M350 254 h8 M392 254 h8"/>
+          <g class="fine">
+            <path d="M258 262 h30 v26 h-30z M352 262 h30 v26 h-30z"/>
+            <path d="M268 262 v26 M278 262 v26 M362 262 v26 M372 262 v26"/>
+          </g>
+          <!-- 中层平坐回廊栏杆 -->
+          <g class="sub">
+            <path d="M236 286 H404 M236 293 H404 M232 300 H408"/>
+            <path d="M244 286 v14 M262 286 v14 M280 286 v14 M298 286 v14 M316 286 v14 M334 286 v14 M352 286 v14 M370 286 v14 M388 286 v14" class="fine"/>
+          </g>
+          <!-- 底层大檐 -->
+          <path d="M144 322 Q320 352 496 322"/>
+          <path class="sub" d="M156 312 Q320 338 484 312"/>
+          <path class="sub" d="M144 322 c-15 -4 -27 -13 -36 -27 c13 13 26 21 38 22"/>
+          <path class="sub" d="M496 322 c15 -4 27 -13 36 -27 c-13 13 -26 21 -38 22"/>
+          <!-- 大檐下斗拱 -->
+          <g class="fine">
+            <path d="M168 346 v11 M208 348 v11 M248 350 v11 M288 351 v11 M328 350 v11 M368 348 v11 M408 346 v11 M448 344 v11"/>
+            <path d="M162 353 h12 M202 355 h12 M242 357 h12 M282 358 h12 M322 357 h12 M362 355 h12 M402 353 h12 M442 351 h12"/>
+            <path d="M164 363 H476"/>
+          </g>
+          <!-- 底层阁身：柱列 + 明间门洞 + 次间直棂窗 -->
+          <path d="M220 363 V430 M262 363 V430 M378 363 V430 M420 363 V430"/>
+          <path d="M292 430 V388 q0 -10 28 -10 q28 0 28 10 V430"/>
+          <path class="fine" d="M320 378 V430"/>
+          <g class="fine">
+            <path d="M232 386 h26 v34 h-26z M382 386 h26 v34 h-26z"/>
+            <path d="M241 386 v34 M250 386 v34 M391 386 v34 M400 386 v34"/>
+          </g>
+          <!-- 南北压江・挹翠二亭：四角重檐方亭 + 攒尖宝顶 -->
+          <g class="sub">
+            <circle cx="150" cy="332" r="3.4" class="fine"/>
+            <path d="M150 336 V344"/>
+            <path d="M118 358 Q150 338 182 358"/>
+            <path d="M110 372 Q150 354 190 372"/>
+            <path d="M122 372 V414 M150 372 V414 M178 372 V414"/>
+            <path d="M116 392 H184 M116 403 H184 M112 414 H188"/>
+          </g>
+          <g class="sub">
+            <circle cx="490" cy="332" r="3.4" class="fine"/>
+            <path d="M490 336 V344"/>
+            <path d="M458 358 Q490 338 522 358"/>
+            <path d="M450 372 Q490 354 530 372"/>
+            <path d="M462 372 V414 M490 372 V414 M518 372 V414"/>
+            <path d="M456 392 H524 M456 403 H524 M452 414 H528"/>
+          </g>
+          <!-- 游廊连接主阁与二亭（整体呈“山”字形） -->
+          <g class="fine">
+            <path d="M182 386 H220 M182 414 H220 M194 386 v28 M208 386 v28"/>
+            <path d="M420 386 H458 M420 414 H458 M432 386 v28 M446 386 v28"/>
+          </g>
+          <!-- 12 米两级高台座（象征古城墙）＋须弥座束腰 -->
+          <path d="M100 430 L112 476 H528 L540 430"/>
+          <path d="M100 430 H540"/>
+          <path class="fine" d="M104 448 H536 M108 462 H532"/>
+          <path d="M78 476 L90 522 H550 L562 476"/>
+          <path d="M78 476 H562"/>
+          <path class="fine" d="M83 494 H557 M87 508 H553"/>
+          <!-- 台顶栏杆（中轴踏道处断开） -->
+          <g class="fine">
+            <path d="M104 418 H286 M354 418 H536"/>
+            <path d="M112 418 v12 M140 418 v12 M168 418 v12 M196 418 v12 M224 418 v12 M252 418 v12 M280 418 v12 M360 418 v12 M388 418 v12 M416 418 v12 M444 418 v12 M472 418 v12 M500 418 v12 M528 418 v12"/>
+          </g>
+          <!-- 中轴踏道（对应真实 89 级台阶的中轴） -->
+          <g class="sub">
+            <path d="M296 430 L286 522 M344 430 L354 522"/>
+            <path d="M294 448 H346 M292 466 H348 M290 484 H350 M288 502 H352 M286 522 H354" class="fine"/>
+          </g>
+          <!-- 地平线 -->
+          <path class="fine" d="M52 550 H588" opacity="0.4"/>
+        </svg>
+      </div>
+      <canvas class="poem-curtain" id="poemCurtain" aria-hidden="true"></canvas>
+      <div class="poem-src" data-i18n="poem.src">王勃《滕王阁序》</div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="label" data-i18n="work.kicker">精选案例</span><h2 class="section-title serif" data-i18n="work.title">近期案例</h2></div>
+          <p class="section-copy" data-i18n="work.copy">从创作到日常，五个正在进行的项目：娱乐要有手艺，生活要有纪律。</p>
+        </div>
+        <div class="work-grid">
+          <a class="work-item reveal" href="#" data-cursor="view">
+            <div class="work-index serif">01</div>
+            <div class="work-title serif" data-i18n="work.p1">自制小视频</div>
+            <div class="work-tags" data-i18n="work.p1t">选题 / 拍摄 / 剪辑</div>
+            <div class="work-arrow">&nearr;</div>
+          </a>
+          <a class="work-item reveal" href="https://lyzmy.github.io/laser/" target="_blank" rel="noopener noreferrer" data-cursor="view">
+            <div class="work-index serif">02</div>
+            <div class="work-title serif" data-i18n="work.p2">自制小游戏 · 激光迷宫</div>
+            <div class="work-tags" data-i18n="work.p2t">玩法 / 交互 / 12 关</div>
+            <div class="work-arrow">&nearr;</div>
+          </a>
+          <a class="work-item reveal" href="#" data-cursor="view">
+            <div class="work-index serif">03</div>
+            <div class="work-title serif" data-i18n="work.p3">准时吃饭</div>
+            <div class="work-tags" data-i18n="work.p3t">饮食 / 规律</div>
+            <div class="work-arrow">&nearr;</div>
+          </a>
+          <a class="work-item reveal" href="#" data-cursor="view">
+            <div class="work-index serif">04</div>
+            <div class="work-title serif" data-i18n="work.p4">按时睡觉</div>
+            <div class="work-tags" data-i18n="work.p4t">作息 / 自律</div>
+            <div class="work-arrow">&nearr;</div>
+          </a>
+          <a class="work-item reveal" href="#" data-cursor="view">
+            <div class="work-index serif">05</div>
+            <div class="work-title serif" data-i18n="work.p5">完成学习通作业</div>
+            <div class="work-tags" data-i18n="work.p5t">学习 / 执行</div>
+            <div class="work-arrow">&nearr;</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="label" data-i18n="cap.kicker">擅长领域</span><h2 class="section-title serif" data-i18n="cap.title">我的两件事</h2></div>
+          <p class="section-copy" data-i18n="cap.copy">娱乐与生活——把内容做得好玩，把日子过得稳定。</p>
+        </div>
+        <div class="cap-grid">
+          <div class="cap-card reveal">
+            <div class="cap-num serif">01</div>
+            <h3 class="cap-title serif" data-i18n="cap.c1t">娱乐内容创作</h3>
+            <p class="cap-desc" data-i18n="cap.c1d">短视频与小游戏从想法到成品：选题、拍摄、剪辑、玩法设计与实现。</p>
+            <ul class="cap-list"><li>Video</li><li>Game</li><li>Edit</li></ul>
+          </div>
+          <div class="cap-card reveal">
+            <div class="cap-num serif">02</div>
+            <h3 class="cap-title serif" data-i18n="cap.c2t">生活方式管理</h3>
+            <p class="cap-desc" data-i18n="cap.c2d">作息、饮食与时间的自我管理，让规律成为可以长期坚持的日常。</p>
+            <ul class="cap-list"><li>Routine</li><li>Meals</li><li>Sleep</li></ul>
+          </div>
+          <div class="cap-card reveal">
+            <div class="cap-num serif">03</div>
+            <h3 class="cap-title serif" data-i18n="cap.c3t">持续执行力</h3>
+            <p class="cap-desc" data-i18n="cap.c3d">作业零拖欠、案例不断更——把小事稳定做完，本身就是竞争力。</p>
+            <ul class="cap-list"><li>Study</li><li>Delivery</li><li>Discipline</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="label" data-i18n="exp.kicker">工作经历</span><h2 class="section-title serif" data-i18n="exp.title">我的经历</h2></div>
+          <p class="section-copy" data-i18n="exp.copy">从校园教务到学院事务，再到国家级项目的多线实践。</p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal">
+            <div class="tl-year serif">2026 — 至今</div>
+            <div><h3 class="tl-role serif" data-i18n="exp.r1">郑州财经学院 · 课程分析与学院事务</h3><p class="tl-desc" data-i18n="exp.r1d">分析学院课程内容，并参与学院重大事务。</p></div>
+            <div class="tl-place" data-i18n="exp.p1">郑州财经学院</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year serif">2023 — 2026</div>
+            <div><h3 class="tl-role serif" data-i18n="exp.r2">某重点高中 · 教务系统运行</h3><p class="tl-desc" data-i18n="exp.r2d">参加学校教务系统的运行事务，保障日常教学流程稳定。</p></div>
+            <div class="tl-place" data-i18n="exp.p2">某重点高中</div>
+          </div>
+          <div class="tl-item reveal">
+            <div class="tl-year serif">2026 · 年中起</div>
+            <div><h3 class="tl-role serif" data-i18n="exp.r3">全国重点项目 · 内容编辑</h3><p class="tl-desc" data-i18n="exp.r3d">2026 年中旬参加全国重点项目，并在国家绝密级项目中负责内容编辑（涉密细节依规定不予公开）。</p></div>
+            <div class="tl-place" data-i18n="exp.p3">国家级项目</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container reveal">
+        <span class="label" style="justify-content:center" data-i18n="cta.kicker">保持联系</span>
+        <h2 class="cta-title serif"><span data-i18n="cta.title.a">有一个</span> <em data-i18n="cta.title.b">好玩的点子</em> <span data-i18n="cta.title.c">想一起做?</span></h2>
+        <a href="mailto:hello@example.com" class="cta-mail text-link" data-cursor="hover">hello@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Li Yizhou. <span data-i18n="footer.rights">保留所有权利。</span></span>
+      <div class="socials">
+        <a href="#" data-i18n="footer.s1">Instagram</a>
+        <a href="#" data-i18n="footer.s2">GitHub</a>
+        <a href="#" data-i18n="footer.s3">Email</a>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var I18N = {
+    zh:{
+      'meta.title':'Editorial Portfolio — 李易洲',
+      'nav.skip':'跳到主要内容','nav.home':'首页','nav.about':'关于','nav.work':'案例','nav.cap':'擅长','nav.exp':'经历','nav.contact':'联系',
+      'hero.kicker':'内容创作者 / 生活实验家','hero.title.a':'把日子','hero.title.b':'玩成','hero.title.c':'作品',
+      'hero.copy':'我是李易洲，来自中国郑州。专注娱乐与生活：拍短片、做小游戏，也把吃饭、睡觉、写作业这类小事，认真做成拿得出手的作品。',
+      'hero.cta':'查看案例','hero.link':'交个朋友','hero.cap.l':'Vol.01','hero.cap.r':'精选案例',
+      'meta.years':'近期案例','meta.projects':'擅长领域','meta.awards':'年持续实践',
+      'about.kicker':'关于我','about.title':'认真玩，规律地生活',
+      'about.p1':'我叫李易洲，现居中国郑州。白天拍视频、做小游戏，晚上按时吃饭、按时睡觉，作业从不拖欠——把娱乐做成内容，把生活过成秩序。',
+      'about.quote':'把日常过得讲究，本身就是一种作品','about.p2':'我不追求宏大叙事。一条剪得干净的视频、一个玩得开心的小游戏、一份准时提交的作业，都是值得展示的成果：真实、稳定、可复制。',
+      'about.f1l':'所在城市','about.f1v':'中国郑州','about.f2l':'擅长领域','about.f2v':'娱乐 · 生活','about.f3l':'内容方向','about.f3v':'视频 / 游戏 / 日常','about.f4l':'当前状态','about.f4v':'持续更新中',
+      'work.kicker':'精选案例','work.title':'近期案例','work.copy':'从创作到日常，五个正在进行的项目：娱乐要有手艺，生活要有纪律。',
+      'work.p1':'自制小视频','work.p1t':'选题 / 拍摄 / 剪辑','work.p2':'自制小游戏 · 激光迷宫','work.p2t':'玩法 / 交互 / 12 关','work.p3':'准时吃饭','work.p3t':'饮食 / 规律','work.p4':'按时睡觉','work.p4t':'作息 / 自律','work.p5':'完成学习通作业','work.p5t':'学习 / 执行',
+      'cap.kicker':'擅长领域','cap.title':'我的两件事','cap.copy':'娱乐与生活——把内容做得好玩，把日子过得稳定。',
+      'cap.c1t':'娱乐内容创作','cap.c1d':'短视频与小游戏从想法到成品：选题、拍摄、剪辑、玩法设计与实现。','cap.c2t':'生活方式管理','cap.c2d':'作息、饮食与时间的自我管理，让规律成为可以长期坚持的日常。','cap.c3t':'持续执行力','cap.c3d':'作业零拖欠、案例不断更——把小事稳定做完，本身就是竞争力。',
+      'exp.kicker':'工作经历','exp.title':'我的经历','exp.copy':'从校园教务到学院事务，再到国家级项目的多线实践。',
+      'exp.r1':'郑州财经学院 · 课程分析与学院事务','exp.r1d':'分析学院课程内容，并参与学院重大事务。','exp.p1':'郑州财经学院',
+      'exp.r2':'某重点高中 · 教务系统运行','exp.r2d':'参加学校教务系统的运行事务，保障日常教学流程稳定。','exp.p2':'某重点高中',
+      'exp.r3':'全国重点项目 · 内容编辑','exp.r3d':'2026 年中旬参加全国重点项目，并在国家绝密级项目中负责内容编辑（涉密细节依规定不予公开）。','exp.p3':'国家级项目',
+      'poem.label':'理想生活、诗情画意','poem.src':'王勃《滕王阁序》',
+      'cta.kicker':'保持联系','cta.title.a':'有一个','cta.title.b':'好玩的点子','cta.title.c':'想一起做?','footer.rights':'保留所有权利。','footer.s1':'哔哩哔哩','footer.s2':'抖音','footer.s3':'Email'
+    },
+    en:{
+      'meta.title':'Editorial Portfolio — Li Yizhou',
+      'nav.skip':'Skip to content','nav.home':'Home','nav.about':'About','nav.work':'Cases','nav.cap':'Focus','nav.exp':'Experience','nav.contact':'Contact',
+      'hero.kicker':'Content Creator / Life Experimenter','hero.title.a':'Turning','hero.title.b':'Daily Life','hero.title.c':'into Craft',
+      'hero.copy':'I am Li Yizhou, based in Zhengzhou, China. Focused on entertainment and lifestyle — short films and mini games, plus the small disciplines of eating, sleeping and homework, done well enough to show.',
+      'hero.cta':'View Cases','hero.link':'Say Hello','hero.cap.l':'Vol.01','hero.cap.r':'Selected Cases',
+      'meta.years':'Recent Cases','meta.projects':'Focus Areas','meta.awards':'Years of Practice',
+      'about.kicker':'About','about.title':'Play earnestly, live by rhythm',
+      'about.p1':'My name is Li Yizhou, living in Zhengzhou, China. By day I shoot videos and build mini games; by night I eat on time and sleep on time, with zero overdue homework — entertainment as content, life as order.',
+      'about.quote':'A carefully lived routine is itself a body of work','about.p2':'I do not chase grand narratives. A cleanly edited video, a fun little game, a homework submitted on time — all worth showing: real, steady, repeatable.',
+      'about.f1l':'Based in','about.f1v':'Zhengzhou, China','about.f2l':'Focus','about.f2v':'Entertainment · Lifestyle','about.f3l':'Content','about.f3v':'Video / Games / Daily','about.f4l':'Status','about.f4v':'Always updating',
+      'work.kicker':'Selected Cases','work.title':'Recent Cases','work.copy':'Five ongoing projects, from creation to daily life: craft for fun, discipline for living.',
+      'work.p1':'Self-made Short Videos','work.p1t':'Topic / Shoot / Edit','work.p2':'Self-made Mini Game — Laser Maze','work.p2t':'Design / Interaction / 12 levels','work.p3':'Eating On Time','work.p3t':'Meals / Rhythm','work.p4':'Sleeping On Time','work.p4t':'Routine / Discipline','work.p5':'Zero-overdue Coursework','work.p5t':'Study / Delivery',
+      'cap.kicker':'Focus Areas','cap.title':'My Two Things','cap.copy':'Entertainment and lifestyle — making content fun, making days steady.',
+      'cap.c1t':'Entertainment Creation','cap.c1d':'From idea to product for short videos and mini games: topics, shooting, editing, gameplay and build.','cap.c2t':'Lifestyle Management','cap.c2d':'Self-managed sleep, meals and time — turning routine into a lasting practice.','cap.c3t':'Consistent Execution','cap.c3d':'No late homework, no paused updates — finishing small things steadily is a competitive edge.',
+      'exp.kicker':'Experience','exp.title':'Where I Have Been','exp.copy':'A multi-track practice from school affairs to college governance and national projects.',
+      'exp.r1':'Zhengzhou University of Economics and Finance','exp.r1d':'Analysing college curricula and taking part in major college affairs.','exp.p1':'ZUEF, Zhengzhou',
+      'exp.r2':'Key High School · Academic Affairs System','exp.r2d':'Operated the academic affairs system of a key high school, keeping the teaching workflow stable.','exp.p2':'A Key High School',
+      'exp.r3':'National Key Project · Content Editing','exp.r3d':'Joined a national key project in mid-2026, and edited content for a national top-secret project (details withheld per regulations).','exp.p3':'National Project',
+      'poem.label':'Ideal Life, Poetic Charm','poem.src':'Wang Bo - Preface to the Pavilion of Prince Teng',
+      'cta.kicker':'Get in touch','cta.title.a':'Got a','cta.title.b':'fun idea','cta.title.c':'to build together?','footer.rights':'All rights reserved.','footer.s1':'Bilibili','footer.s2':'Douyin','footer.s3':'Email'
+    }
+  };
+
+  var STORE_LANG = 'ep-locale';
+  var STORE_THEME = 'ep-theme';
+  var root = document.documentElement;
+
+  function applyLang(l){
+    var dict = I18N[l] || I18N.zh;
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++){
+      var key = nodes[i].getAttribute('data-i18n');
+      if(dict[key] !== undefined){ nodes[i].textContent = dict[key]; }
+    }
+    root.setAttribute('lang', l === 'en' ? 'en' : 'zh-CN');
+    document.getElementById('langLabel').textContent = l === 'en' ? '中文' : 'EN';
+    try{ localStorage.setItem(STORE_LANG, l); }catch(e){}
+  }
+
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if(meta){ meta.setAttribute('content', t === 'dark' ? '#141414' : '#f9f8f6'); }
+    var icon = document.getElementById('themeIcon');
+    if(t === 'dark'){
+      icon.innerHTML = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
+    }else{
+      icon.innerHTML = '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4 12H2M22 12h-2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>';
+    }
+    try{ localStorage.setItem(STORE_THEME, t); }catch(e){}
+  }
+
+  var lang = 'zh';
+  var theme = 'light';
+  try{
+    var sLang = localStorage.getItem(STORE_LANG);
+    var sTheme = localStorage.getItem(STORE_THEME);
+    if(sLang === 'zh' || sLang === 'en'){ lang = sLang; }
+    if(sTheme === 'light' || sTheme === 'dark'){ theme = sTheme; }
+  }catch(e){}
+  applyTheme(theme);
+  applyLang(lang);
+
+  document.getElementById('langToggle').addEventListener('click', function(){
+    lang = (lang === 'zh') ? 'en' : 'zh';
+    applyLang(lang);
+  });
+  document.getElementById('themeToggle').addEventListener('click', function(){
+    theme = (theme === 'light') ? 'dark' : 'light';
+    applyTheme(theme);
+  });
+
+  var menuToggle = document.getElementById('menuToggle');
+  var mainNav = document.getElementById('mainNav');
+  if(menuToggle){
+    menuToggle.addEventListener('click', function(){ mainNav.classList.toggle('is-open'); });
+    var navLinks = mainNav.querySelectorAll('a');
+    for(var n=0;n<navLinks.length;n++){ navLinks[n].addEventListener('click', function(){ mainNav.classList.remove('is-open'); }); }
+  }
+
+  var progressBar = document.getElementById('progressBar');
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop || document.body.scrollTop) / max * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }, {passive:true});
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if(!reduce && fine){
+    var dot = document.getElementById('cursorDot');
+    var ring = document.getElementById('cursorRing');
+    var label = document.getElementById('cursorLabel');
+    var mx = window.innerWidth/2, my = window.innerHeight/2, rx = mx, ry = my;
+    var lastTrail = 0, lastTrailX = 0, lastTrailY = 0;
+
+    document.addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate('+mx+'px,'+my+'px)';
+      var now = performance.now();
+      var dx = mx - lastTrailX, dy = my - lastTrailY;
+      if(now - lastTrail > 26 && (Math.abs(dx)+Math.abs(dy)) > 6){
+        var t = document.createElement('div');
+        t.className = 'ink-trail';
+        t.style.left = mx + 'px'; t.style.top = my + 'px';
+        var size = 3 + Math.min(6, (Math.abs(dx)+Math.abs(dy))*0.15);
+        t.style.width = size+'px'; t.style.height = size+'px';
+        t.style.margin = (-size/2)+'px 0 0 '+(-size/2)+'px';
+        document.body.appendChild(t);
+        lastTrail = now; lastTrailX = mx; lastTrailY = my;
+        setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 720);
+      }
+    });
+
+    (function loop(){
+      rx += (mx - rx) * 0.18;
+      ry += (my - ry) * 0.18;
+      ring.style.transform = 'translate('+rx+'px,'+ry+'px)';
+      requestAnimationFrame(loop);
+    })();
+
+    var hoverables = document.querySelectorAll('[data-cursor="view"]');
+    var links = document.querySelectorAll('a, button, .nav-link');
+    function setActive(txt){
+      ring.classList.add('is-active');
+      if(txt){ label.textContent = txt; }
+    }
+    function clearActive(){ ring.classList.remove('is-active'); label.textContent=''; }
+    for(var v=0;v<hoverables.length;v++){
+      (function(el){
+        el.addEventListener('mouseenter', function(){ setActive(lang==='en'?'View':'查看'); });
+        el.addEventListener('mouseleave', clearActive);
+      })(hoverables[v]);
+    }
+    for(var l2=0;l2<links.length;l2++){
+      links[l2].addEventListener('mouseenter', function(){ ring.classList.add('is-active'); });
+      links[l2].addEventListener('mouseleave', clearActive);
+    }
+  }else{
+    var d = document.getElementById('cursorDot'), r = document.getElementById('cursorRing');
+    if(d) d.style.display='none'; if(r) r.style.display='none';
+  }
+
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){ entries[i].target.classList.add('is-visible'); io.unobserve(entries[i].target); }
+      }
+    }, {threshold:0.15});
+    for(var ri=0;ri<reveals.length;ri++){ io.observe(reveals[ri]); }
+  }else{
+    for(var rj=0;rj<reveals.length;rj++){ reveals[rj].classList.add('is-visible'); }
+  }
+})();
+
+  /* 首页珠帘：位于最外层图层（z-index 130），会遮住下方文字；鼠标划过仍可拨动摆动 */
+  (function(){
+    var canvas = document.getElementById('beadCurtain');
+    if(!canvas || !canvas.getContext) return;
+    var hero = canvas.parentNode;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var strands = [], mouse = {x:-9999, y:-9999, vx:0, vy:0, on:false};
+    var col = {line:'rgba(28,28,28,0.20)', bead:'rgba(28,28,28,0.46)', fill:'rgba(28,28,28,0.13)', accent:'rgba(129,109,112,0.86)'};
+
+    function rgbaOf(c, a){
+      c = (c || '').trim();
+      if(c.charAt(0) === '#'){
+        var s = c.slice(1);
+        if(s.length === 3){ s = s.charAt(0)+s.charAt(0)+s.charAt(1)+s.charAt(1)+s.charAt(2)+s.charAt(2); }
+        var n = parseInt(s, 16);
+        if(isNaN(n)) return null;
+        return 'rgba(' + ((n>>16)&255) + ',' + ((n>>8)&255) + ',' + (n&255) + ',' + a + ')';
+      }
+      var m = c.match(/[\d.]+/g);
+      if(m && m.length >= 3){ return 'rgba(' + m[0] + ',' + m[1] + ',' + m[2] + ',' + a + ')'; }
+      return null;
+    }
+    function readColors(){
+      var cs = getComputedStyle(document.documentElement);
+      var ink = rgbaOf(cs.getPropertyValue('--ink'), 1) ? cs.getPropertyValue('--ink') : '#1c1c1c';
+      var ac = rgbaOf(cs.getPropertyValue('--accent'), 1) ? cs.getPropertyValue('--accent') : '#816d70';
+      col.line = rgbaOf(ink, 0.20) || col.line;
+      col.bead = rgbaOf(ink, 0.46) || col.bead;
+      col.fill = rgbaOf(ink, 0.13) || col.fill;
+      col.accent = rgbaOf(ac, 0.86) || col.accent;
+    }
+
+    function build(){
+      var r = hero.getBoundingClientRect();
+      W = Math.max(320, Math.round(r.width));
+      H = Math.max(320, Math.round(r.height));
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var gap = W > 1080 ? 48 : (W > 720 ? 42 : 34);
+      var count = Math.round(W / gap);
+      strands = [];
+      for(var i = 0; i < count; i++){
+        var ax = (W - (count - 1) * gap) / 2 + i * gap;
+        var len = H * (0.30 + 0.44 * Math.abs(Math.sin(i * 1.27 + 0.6)));
+        var n = Math.max(6, Math.round(len / 28));
+        var pts = [];
+        for(var j = 0; j <= n; j++){ pts.push({x:ax, y:j*(len/n), px:ax, py:j*(len/n), pin:j===0}); }
+        strands.push({ax:ax, pts:pts, seg:len/n, r:(i % 2 ? 2.7 : 3.8), accent:i % 7 === 3});
+      }
+    }
+
+    function step(){
+      var damp = 0.968, R = 122;
+      for(var s = 0; s < strands.length; s++){
+        var st = strands[s], pts = st.pts;
+        for(var i = 1; i < pts.length; i++){
+          var p = pts[i];
+          if(p.pin){ p.x = st.ax; p.y = 0; p.px = st.ax; p.py = 0; continue; }
+          var vx = (p.x - p.px) * damp, vy = (p.y - p.py) * damp;
+          p.px = p.x; p.py = p.y;
+          p.x += vx; p.y += vy + 0.40;
+          if(mouse.on){
+            var dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx*dx + dy*dy;
+            if(d2 < R*R){
+              var d = Math.sqrt(d2) || 0.001, f = 1 - d/R, depth = i / (pts.length - 1);
+              p.x += (mouse.vx * 0.30 + dx/d * f * 1.1) * f * depth;
+              p.y += (mouse.vy * 0.16 + dy/d * f * 0.5) * f * depth;
+            }
+          }
+          p.x += (st.ax - p.x) * 0.006 * (1 - (i / (pts.length - 1)) * 0.7);
+        }
+        for(var k = 0; k < 2; k++){
+          for(var i2 = 1; i2 < pts.length; i2++){
+            var a = pts[i2-1], b = pts[i2];
+            var ddx = b.x - a.x, ddy = b.y - a.y;
+            var dist = Math.sqrt(ddx*ddx + ddy*ddy) || 0.001;
+            var diff = (dist - st.seg) / dist;
+            if(a.pin){ b.x -= ddx*diff; b.y -= ddy*diff; }
+            else{
+              a.x += ddx*diff*0.5; a.y += ddy*diff*0.5;
+              b.x -= ddx*diff*0.5; b.y -= ddy*diff*0.5;
+            }
+          }
+        }
+      }
+      mouse.vx *= 0.85; mouse.vy *= 0.85;
+    }
+
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for(var s = 0; s < strands.length; s++){
+        var st = strands[s], pts = st.pts;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for(var i = 1; i < pts.length; i++){ ctx.lineTo(pts[i].x, pts[i].y); }
+        ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.stroke();
+        for(var j = 1; j < pts.length; j++){
+          ctx.beginPath();
+          ctx.arc(pts[j].x, pts[j].y, st.r, 0, 6.2832);
+          ctx.fillStyle = (st.accent && j % 3 === 0) ? col.accent : col.fill;
+          ctx.fill();
+          ctx.strokeStyle = col.bead; ctx.lineWidth = 1; ctx.stroke();
+        }
+      }
+    }
+
+    var tick = 0;
+    function loop(){
+      var r = hero.getBoundingClientRect();
+      if(r.bottom > -80 && r.top < window.innerHeight){
+        if(!reduce) step();
+        draw();
+      }
+      if(++tick % 24 === 0) readColors();
+      requestAnimationFrame(loop);
+    }
+
+    if(!coarse){
+      var track = function(e){
+        var r = hero.getBoundingClientRect();
+        var nx = e.clientX - r.left, ny = e.clientY - r.top;
+        if(mouse.on){ mouse.vx = nx - mouse.x; mouse.vy = ny - mouse.y; }
+        mouse.x = nx; mouse.y = ny;
+        mouse.on = (ny >= -40 && ny <= H + 40);
+      };
+      document.addEventListener('mousemove', track, {passive:true});
+      document.addEventListener('mouseleave', function(){ mouse.on = false; mouse.x = -9999; mouse.y = -9999; });
+    }
+    /* 触屏同样可以划过拨动珠帘 */
+    hero.addEventListener('touchmove', function(e){
+      var t = e.touches[0]; if(!t) return;
+      var r = hero.getBoundingClientRect();
+      var nx = t.clientX - r.left, ny = t.clientY - r.top;
+      if(mouse.on){ mouse.vx = (nx - mouse.x) * 0.8; mouse.vy = (ny - mouse.y) * 0.4; }
+      else{ mouse.vx = 16; }
+      mouse.x = nx; mouse.y = ny; mouse.on = true;
+    }, {passive:true});
+    hero.addEventListener('touchend', function(){ mouse.on = false; mouse.x = -9999; mouse.y = -9999; }, {passive:true});
+
+    var rt;
+    window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(build, 200); });
+    readColors(); build();
+    if(reduce){ draw(); } else { loop(); }
+
+  /* ===== 滕王阁文字帘：把珠帘的珠子换成《滕王阁序》单字，沿用同一套 Verlet 物理 ===== */
+  (function(){
+    var section = document.getElementById('poem');
+    var canvas = document.getElementById('poemCurtain');
+    if(!section || !canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var rootEl = document.documentElement;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+    // 仅取汉字，按"从左到右、从上到下"分发：每一帘（列）自上而下读连续字，列与列自左向右推进
+    var POEM = '豫章故郡洪都新府星分翼轸地接衡庐襟三江而带五湖控蛮荆而引瓯越物华天宝龙光射牛斗之墟人杰地灵徐孺下陈蕃之榻雄州雾列俊采星驰台隍枕夷夏之交宾主尽东南之美落霞与孤鹜齐飞秋水共长天一色渔舟唱晚响穷彭蠡之滨雁阵惊寒声断衡阳之浦老当益壮宁移白首之心穷且益坚不坠青云之志';
+    var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+    var strands=[], mouse={x:-9999,y:-9999,vx:0,vy:0,on:false};
+    var col={thread:'rgba(28,28,28,0.09)', ink:'rgba(28,28,28,0.30)', accent:'rgba(129,109,112,0.5)'};
+    var fontSize=21, seg=30;
+
+    function rgbaOf(c,a){
+      c=(c||'').trim();
+      if(c.charAt(0)==='#'){
+        var s=c.slice(1);
+        if(s.length===3){s=s.charAt(0)+s.charAt(0)+s.charAt(1)+s.charAt(1)+s.charAt(2)+s.charAt(2);}
+        var n=parseInt(s,16); if(isNaN(n)) return null;
+        return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')';
+      }
+      var m=c.match(/[\d.]+/g);
+      if(m&&m.length>=3){return 'rgba('+m[0]+','+m[1]+','+m[2]+','+a+')';}
+      return null;
+    }
+    function readColors(){
+      var cs=getComputedStyle(rootEl);
+      var ink=cs.getPropertyValue('--ink')||'#1c1c1c';
+      var ac=cs.getPropertyValue('--accent')||'#816d70';
+      col.thread=rgbaOf(ink,0.11)||col.thread;
+      col.ink=rgbaOf(ink,0.30)||col.ink;
+      col.accent=rgbaOf(ac,0.5)||col.accent;
+    }
+
+    function build(){
+      var r=section.getBoundingClientRect();
+      W=Math.max(320,Math.round(r.width));
+      H=Math.max(320,Math.round(r.height));
+      canvas.width=Math.round(W*dpr); canvas.height=Math.round(H*dpr);
+      canvas.style.width=W+'px'; canvas.style.height=H+'px';
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+
+      // 帘子密度随宽度调整；字号同理
+      fontSize = W>1080 ? 22 : (W>720 ? 19 : 16);
+      seg = Math.round(fontSize*1.42);
+
+      var gap = W>1080 ? 70 : (W>720 ? 58 : 46);
+      var count = Math.max(8, Math.min(22, Math.round(W/gap)));
+      // 每列自上而下的字数，使各列长度错落；总字数覆盖全文并循环
+      var strands_=[];
+      var ptr=0;
+      for(var i=0;i<count;i++){
+        // 帘长：顶部锚点固定在顶边，向下垂挂，参差长度避免呆板齐底
+        var ratio = 0.34 + 0.5*Math.abs(Math.sin(i*0.9+0.5));
+        var len = Math.min(H-16, H*ratio);
+        var perCol = Math.max(4, Math.round(len/seg));
+        var chars=[];
+        for(var c=0;c<perCol;c++){
+          chars.push(POEM.charAt(ptr % POEM.length));
+          ptr++;
+        }
+        var ax=(W-(count-1)*gap)/2 + i*gap;
+        var pts=[];
+        pts.push({x:ax,y:-14,px:ax,py:-14,pin:true});     // 顶部锚点
+        for(var k=0;k<chars.length;k++){
+          pts.push({x:ax, y:(k+1)*seg, px:ax, py:(k+1)*seg, pin:false, ch:chars[k]});
+        }
+        strands_.push({ax:ax, pts:pts, seg:seg, accent:i%6===2});
+      }
+      strands=strands_;
+    }
+
+    function step(){
+      var damp=0.968, R=130;
+      for(var s=0;s<strands.length;s++){
+        var st=strands[s], pts=st.pts;
+        for(var i=1;i<pts.length;i++){
+          var p=pts[i];
+          if(p.pin){p.x=st.ax;p.y=-14;p.px=st.ax;p.py=-14;continue;}
+          var vx=(p.x-p.px)*damp, vy=(p.y-p.py)*damp;
+          p.px=p.x;p.py=p.y;
+          p.x+=vx;p.y+=vy+0.42;
+          if(mouse.on){
+            var dx=p.x-mouse.x, dy=p.y-mouse.y, d2=dx*dx+dy*dy;
+            if(d2<R*R){
+              var d=Math.sqrt(d2)||0.001, f=1-d/R, depth=i/(pts.length-1);
+              p.x+=(mouse.vx*0.30+dx/d*f*1.15)*f*depth;
+              p.y+=(mouse.vy*0.16+dy/d*f*0.5)*f*depth;
+            }
+          }
+          p.x+=(st.ax-p.x)*0.006*(1-(i/(pts.length-1))*0.7);
+        }
+        for(var k=0;k<2;k++){
+          for(var i2=1;i2<pts.length;i2++){
+            var a=pts[i2-1], b=pts[i2];
+            var ddx=b.x-a.x, ddy=b.y-a.y;
+            var dist=Math.sqrt(ddx*ddx+ddy*ddy)||0.001;
+            var diff=(dist-st.seg)/dist;
+            if(a.pin){b.x-=ddx*diff;b.y-=ddy*diff;}
+            else{
+              a.x+=ddx*diff*0.5;a.y+=ddy*diff*0.5;
+              b.x-=ddx*diff*0.5;b.y-=ddy*diff*0.5;
+            }
+          }
+        }
+      }
+      mouse.vx*=0.85; mouse.vy*=0.85;
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.font=fontSize+'px "STXingkai","华文行楷","HanSTXingkai","Xingkai SC","楷体","KaiTi","STKaiti",cursive,serif';
+      for(var s=0;s<strands.length;s++){
+        var st=strands[s], pts=st.pts;
+        // 极细丝线（淡），托住字形
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for(var i=1;i<pts.length;i++){ctx.lineTo(pts[i].x,pts[i].y);}
+        ctx.strokeStyle=col.thread; ctx.lineWidth=1; ctx.stroke();
+        // 单字：浅墨色，绝不涂实，留出滕王阁主体
+        for(var j=1;j<pts.length;j++){
+          var p=pts[j]; if(!p.ch) continue;
+          ctx.fillStyle=(st.accent && j%4===0)?col.accent:col.ink;
+          ctx.fillText(p.ch, p.x, p.y);
+        }
+      }
+    }
+
+    var tick=0;
+    function loop(){
+      var r=section.getBoundingClientRect();
+      if(r.bottom>-80 && r.top<window.innerHeight){
+        if(!reduce) step();
+        draw();
+      }
+      if(++tick%24===0) readColors();
+      requestAnimationFrame(loop);
+    }
+
+    if(!coarse){
+      var track=function(e){
+        var r=section.getBoundingClientRect();
+        var nx=e.clientX-r.left, ny=e.clientY-r.top;
+        if(mouse.on){mouse.vx=nx-mouse.x;mouse.vy=ny-mouse.y;}
+        mouse.x=nx;mouse.y=ny;
+        mouse.on=(ny>=-40&&ny<=H+40);
+      };
+      document.addEventListener('mousemove',track,{passive:true});
+      document.addEventListener('mouseleave',function(){mouse.on=false;mouse.x=-9999;mouse.y=-9999;});
+    }
+    section.addEventListener('touchmove',function(e){
+      var t=e.touches[0]; if(!t) return;
+      var r=section.getBoundingClientRect();
+      var nx=t.clientX-r.left, ny=t.clientY-r.top;
+      if(mouse.on){mouse.vx=(nx-mouse.x)*0.8;mouse.vy=(ny-mouse.y)*0.4;}else{mouse.vx=16;}
+      mouse.x=nx;mouse.y=ny;mouse.on=true;
+    },{passive:true});
+    section.addEventListener('touchend',function(){mouse.on=false;mouse.x=-9999;mouse.y=-9999;},{passive:true});
+
+    var rt;
+    window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(build,200);});
+    readColors(); build();
+    if(reduce){draw();}else{loop();}
+  })();
+  })();
+</script>
+</body>
+</html>
